@@ -1,6 +1,6 @@
 import React from 'react'
 //import Studentcard from '../components/Studentcard'
-import {Button} from "@/components/ui/button"
+import Button from "@/components/ui/button"
 import StudentForm from '../components/StudentForm'
 import StudentDetails from '@/components/StudentDetails'
 import{ useEffect,useState} from "react"
