@@ -1,0 +1,37 @@
+name: Pulseworks AI CI
+on:
+  push:
+    branches:
+        -main
+  pull_request:
+    branches:gu
+        -main     
+jobs:
+  # Frontend build
+  frontend-build:
+      name: Frontend Build
+      runs-on: ubuntu-latest
+
+      defaults:
+       run:
+          working-directly: frontend
+
+      Frontend-build:
+        steps:
+          - name: Get project code
+            uses: actions/checkout@v4
+
+          - name: Setup Node.js
+            uses: actions/setup-node@v4
+            with:
+              node-version: 22
+              cache: npm 
+              cache-dependency-path: client/package-lock.json
+          - name: Install frontend packages
+            run: Inpm ci
+
+           -name: Build-frontend
+            run: npm run build
+            env:
+              VITE_API_URL: https://pulsework-ai-sxc0.onrender.com
+              VITE_SOCKET_URL: https://pulsework-ai-sxc0.onrender.com
